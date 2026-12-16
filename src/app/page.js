@@ -1,69 +1,127 @@
+
+"use client";
+
 import Image from "next/image";
+import { CarFront, Ambulance, ArrowRight, Sparkles } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="min-h-screen bg-[#050505] text-white overflow-hidden relative flex flex-col">
+
+      {/* BACKGROUND EFFECTS */}
+      <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-yellow-400/10 blur-[160px] rounded-full pointer-events-none" />
+
+      <div className="absolute top-0 right-0 w-80 h-80 bg-yellow-400/[0.04] blur-[100px] rounded-full pointer-events-none" />
+
+      {/* HEADER */}
+      <header className="relative z-10 w-full px-6 py-7 flex justify-center">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/logocabsfix.png"
+          alt="CabsFix"
+          width={240}
+          height={90}
           priority
+          className="w-[190px] sm:w-[230px] h-auto object-contain"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+      </header>
+
+      {/* MAIN CONTENT */}
+      <section className="relative z-10 flex-1 flex items-center justify-center px-5 py-12">
+
+        <div className="w-full max-w-5xl mx-auto text-center">
+
+       
+
+          {/* HEADING */}
+          <h1 className="text-5xl sm:text-7xl lg:text-[100px] font-black tracking-[-4px] leading-[1.05]">
+            Coming
+            <span className="text-yellow-400"> Soon.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="text-gray-400 text-base sm:text-xl max-w-2xl mx-auto mt-7 leading-8">
+            We're building a smarter way to travel.
+            One platform for your everyday rides and
+            emergency ambulance transportation.
           </p>
+
+          {/* SERVICES */}
+          <div className="grid grid-cols-2 gap-4 sm:gap-7 max-w-2xl mx-auto mt-14">
+
+            {/* CAB */}
+            <div className="group bg-[#111111] border border-white/10 hover:border-yellow-400/50 rounded-2xl sm:rounded-3xl p-5 sm:p-8 transition-all duration-300">
+
+              <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-yellow-400/10 text-yellow-400 flex items-center justify-center mx-auto group-hover:bg-yellow-400 group-hover:text-black transition-all">
+                <CarFront size={34} className="sm:hidden" />
+                <CarFront size={45} className="hidden sm:block" />
+              </div>
+
+              <h2 className="text-lg sm:text-2xl font-bold mt-5">
+                Cab Booking
+              </h2>
+
+              <p className="text-gray-500 text-xs sm:text-sm mt-2 leading-6">
+                Rides for everyday travel.
+              </p>
+
+           
+            </div>
+
+            {/* AMBULANCE */}
+            <div className="group bg-[#111111] border border-white/10 hover:border-yellow-400/50 rounded-2xl sm:rounded-3xl p-5 sm:p-8 transition-all duration-300">
+
+              <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-yellow-400/10 text-yellow-400 flex items-center justify-center mx-auto group-hover:bg-yellow-400 group-hover:text-black transition-all">
+                <Ambulance size={34} className="sm:hidden" />
+                <Ambulance size={45} className="hidden sm:block" />
+              </div>
+
+              <h2 className="text-lg sm:text-2xl font-bold mt-5">
+                Ambulance
+              </h2>
+
+              <p className="text-gray-500 text-xs sm:text-sm mt-2 leading-6">
+                Medical transportation.
+              </p>
+
+             
+            </div>
+
+          </div>
+
+          {/* LAUNCH ANNOUNCEMENT */}
+          <div className="mt-14 sm:mt-16">
+
+            <div className="flex items-center justify-center gap-4 mb-5">
+              <div className="h-px w-12 sm:w-20 bg-yellow-400/50" />
+              <span className="text-yellow-400 text-xs sm:text-sm tracking-[5px] uppercase font-bold">
+                Launching Soon
+              </span>
+              <div className="h-px w-12 sm:w-20 bg-yellow-400/50" />
+            </div>
+
+            <p className="text-gray-500 text-sm">
+              A new journey in mobility is about to begin.
+            </p>
+
+          </div>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="relative z-10 border-t border-white/[0.07] px-5 py-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+
+          <p className="text-gray-600 text-xs">
+            © {new Date().getFullYear()} CabsFix. All rights reserved.
+          </p>
+
+          <p className="text-gray-600 text-xs tracking-wider">
+            MOVE SMART. TRAVEL SAFE.
+          </p>
+
         </div>
-      </main>
-    </div>
+      </footer>
+
+    </main>
   );
 }
