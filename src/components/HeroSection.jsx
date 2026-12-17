@@ -33,7 +33,7 @@ export default function HeroSection({ onBookClick }) {
     setError("");
     setBookingSuccess(true);
 
-    const message = `Hello RideFlow! I want to book a cab.
+    const message = `Hello CabsFix! I want to book a cab.
 
 Pickup: ${pickup}
 Drop: ${drop}
@@ -43,7 +43,7 @@ Passengers: ${passengers}
 Cab: ${selectedCab}`;
 
     window.open(
-      `https://wa.me/919999999999?text=${encodeURIComponent(message)}`,
+      `https://wa.me/919876534589?text=${encodeURIComponent(message)}`,
       "_blank"
     );
   };

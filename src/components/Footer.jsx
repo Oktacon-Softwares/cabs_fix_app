@@ -73,7 +73,7 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col md:flex-row justify-between items-center gap-5 pt-8 text-xs text-gray-500">
-            <p>© {new Date().getFullYear()} CabFix. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} cabsFix. All rights reserved.</p>
             <div className="flex flex-wrap justify-center gap-6">
               <a href="#contact" className="hover:text-yellow-400">Privacy Policy</a>
               <a href="#contact" className="hover:text-yellow-400">Terms & Conditions</a>

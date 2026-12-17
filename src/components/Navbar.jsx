@@ -14,7 +14,7 @@ export default function Navbar({ onBookClick }) {
               <Car size={27} strokeWidth={2.5} />
             </div>
             <div>
-              <span className="text-2xl font-black tracking-tight">cabs<span className="text-[#eab308]">Fix</span></span>
+              <span className="text-2xl font-black tracking-tight">Cabs<span className="text-[#eab308]">Fix</span></span>
               <p className="text-[10px] text-gray-500 tracking-[3px] uppercase">Move with comfort</p>
             </div>
           </a>
