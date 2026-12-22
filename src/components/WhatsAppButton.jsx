@@ -1,15 +1,43 @@
+
 "use client";
 
+import { useEffect, useState } from "react";
 import { MessageCircle, Car } from "lucide-react";
-export default function WhatsAppButton({ whatsappNumber = "919876534589", onBookClick }) {
+
+export default function WhatsAppButton({
+  whatsappNumber = "919876534589",
+  onBookClick,
+}) {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // Render nothing on the server; show buttons after hydration.
+  if (!isMounted) return null;
+
   return (
     <>
-      <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp" className="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl transition hover:scale-110">
+      {/* WhatsApp floating button */}
+      <a
+        href={`https://wa.me/${whatsappNumber}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contact us on WhatsApp"
+       className="fixed bottom-24 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-xl transition hover:scale-110 hover:bg-green-600 sm:bottom-24 sm:right-8"  >
         <MessageCircle size={28} />
       </a>
-      <div className="fixed bottom-0 left-0 right-0 z-40 p-3 bg-white border-t border-gray-200 md:hidden">
-        <button onClick={onBookClick} className="w-full bg-yellow-400 rounded-xl py-4 font-black flex justify-center items-center gap-2">
-          <Car size={19} /> Book Your Ride
+
+      {/* Mobile sticky booking button */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-200 bg-white p-3 md:hidden">
+        <button
+          type="button"
+          onClick={onBookClick}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-yellow-400 py-4 font-black text-black transition hover:bg-yellow-300"
+        >
+          <Car size={19} />
+          Book Your Ride
         </button>
       </div>
     </>

@@ -58,7 +58,6 @@ export default function FleetSection({ onSelectCab, onBookClick }) {
               </div>
             ))}
           </div>
-          <p className="text-center text-xs text-gray-400 mt-6">All vehicle prices are illustrative placeholders and must be verified before launch.</p>
         </div>
       </section>
   );

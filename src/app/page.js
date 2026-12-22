@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import BackToTop from "../components/BackToTop";
 import Navbar from "../components/Navbar";
 import HeroSection from "../components/HeroSection";
 import ServicesSection from "../components/ServicesSection";
@@ -44,6 +45,7 @@ export default function HomePage() {
       <FAQSection />
       <Footer />
       <WhatsAppButton />
-    </>
+      <BackToTop />
+      </>
   );
 }

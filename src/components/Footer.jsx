@@ -68,7 +68,6 @@ export default function Footer() {
                   Your Business Address, India
                 </li>
               </ul>
-              <p className="text-xs text-gray-500 mt-5">Replace contact details with verified business information.</p>
             </div>
           </div>
 

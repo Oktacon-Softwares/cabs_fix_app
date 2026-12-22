@@ -12,7 +12,6 @@ export default function Statistics() {
             </div>
           ))}
         </div>
-        <p className="text-center text-xs text-gray-500 mt-8">Demo statistics — replace with verified company data before publishing.</p>
       </section>
   );
 }
