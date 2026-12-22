@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -17,13 +16,16 @@ export default function LocationAutocomplete({
   const [loading, setLoading] = useState(false);
   const [searchError, setSearchError] = useState("");
 
-  // Keep the input synchronized when a location is swapped or cleared.
-  useEffect(() => {
-    setQuery(value?.label || "");
-  }, [value?.label]);
+  const selectedLabel = value?.label || "";
 
+  // Sync the input when a location is selected, swapped, or cleared.
   useEffect(() => {
-    if (value || query.trim().length < 3) {
+    setQuery(selectedLabel);
+  }, [selectedLabel]);
+
+  // Search for locations using the free Photon service.
+  useEffect(() => {
+    if (selectedLabel || query.trim().length < 3) {
       setSuggestions([]);
       setLoading(false);
       setSearchError("");
@@ -32,10 +34,11 @@ export default function LocationAutocomplete({
 
     const controller = new AbortController();
 
-    const timer = setTimeout(async () => {
-      setLoading(true);
-      setSearchError("");
+    setLoading(true);
+    setSearchError("");
+    setSuggestions([]);
 
+    const timer = setTimeout(async () => {
       try {
         const params = new URLSearchParams({
           q: query.trim(),
@@ -49,7 +52,7 @@ export default function LocationAutocomplete({
         );
 
         if (!response.ok) {
-          throw new Error("Location search is temporarily unavailable.");
+          throw new Error("Location search failed.");
         }
 
         const data = await response.json();
@@ -97,10 +100,11 @@ export default function LocationAutocomplete({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, value]);
+  }, [query, selectedLabel]);
 
   const handleInputChange = (event) => {
     const nextQuery = event.target.value;
+
     setQuery(nextQuery);
     setSuggestions([]);
     setSearchError("");
@@ -120,16 +124,16 @@ export default function LocationAutocomplete({
         {label}
       </label>
 
-      <div className="flex items-center rounded-xl border border-gray-200 px-4 focus-within:border-yellow-500">
+      <div className="flex items-center rounded-xl border border-gray-200 bg-white px-4 transition focus-within:border-yellow-500 focus-within:ring-2 focus-within:ring-yellow-100">
         <Icon size={19} className={`${iconColor} shrink-0`} />
 
         <input
           type="text"
           value={query}
           onChange={handleInputChange}
-          placeholder={placeholder}
+          placeholder={placeholder || "Enter a location"}
           autoComplete="off"
-          className="w-full px-3 py-4 text-sm outline-none"
+          className="w-full min-w-0 bg-transparent px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400"
           aria-label={label}
           aria-autocomplete="list"
           aria-expanded={suggestions.length > 0}
@@ -144,9 +148,7 @@ export default function LocationAutocomplete({
       </div>
 
       {value && (
-        <p className="mt-1 text-xs text-green-700">
-          Location selected
-        </p>
+        <p className="mt-1 text-xs text-green-700">Location selected</p>
       )}
 
       {!value && query.trim().length > 0 && query.trim().length < 3 && (
